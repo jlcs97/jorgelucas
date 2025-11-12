@@ -1,0 +1,216 @@
+/* ==========================================
+   🌟 ESTILOS GERAIS - SITE ONEPAGE JORGE
+   ========================================== */
+
+
+/* ----------- CARTÕES QUE GIRAM ------------ */
+
+.cards-container {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+/* Card base */
+.flip-card {
+  background-color: transparent;
+  width: 250px;
+  height: 250px;
+  perspective: 1000px;
+  border-radius: 15px;
+
+  /* animação de entrada */
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
+  animation-fill-mode: both;
+}
+
+/* Parte interna do card */
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  border-radius: 15px;
+}
+
+/* Efeito de giro */
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Faces do card */
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+/* Frente */
+.flip-card-front {
+  background-color: #000;
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Verso */
+.flip-card-back {
+  background-color: #198754; /* verde Bootstrap */
+  color: white;
+  transform: rotateY(180deg);
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 1rem;
+}
+
+/* Cores alternativas */
+.flip-card.vermelho .flip-card-back {
+  background-color: #dc3545; /* vermelho Bootstrap */
+}
+
+.flip-card.azul .flip-card-back {
+  background-color: #0d6efd; /* azul Bootstrap */
+}
+
+/* Outras opções (opcional) */
+.flip-card.roxo .flip-card-back {
+  background-color: #6f42c1;
+}
+
+.flip-card.laranja .flip-card-back {
+  background-color: #fd7e14;
+}
+
+.flip-card.amarelo .flip-card-back {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.flip-card.preto .flip-card-back {
+    background-color: #000; /* fundo preto */
+    color: #fff; /* texto branco */
+}
+
+/* ---------- FIM DO CARTÃO QUE GIRA --------- */
+
+
+/* ----------- ANIMAÇÕES DE ENTRADA ----------- */
+
+/* Animação base */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aplica animação às seções */
+section {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s ease-out forwards;
+}
+
+/* Atraso suave por seção */
+#inicial {
+  animation-delay: 0.2s;
+}
+
+#quemsou {
+  animation-delay: 0.4s;
+}
+
+#linguagens {
+  animation-delay: 0.6s;
+}
+
+#hobbies {
+  animation-delay: 0.8s;
+}
+
+/* --- Animações individuais nos flip-cards --- */
+.flip-card:nth-child(1) { animation-delay: 0.3s; }
+.flip-card:nth-child(2) { animation-delay: 0.5s; }
+.flip-card:nth-child(3) { animation-delay: 0.7s; }
+
+/* ----------- RESPONSIVIDADE ----------- */
+@media (max-width: 768px) {
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .flip-card {
+    width: 90%;
+    height: 280px;
+  }
+
+  /* Ajusta o delay das animações para mobile */
+  .flip-card:nth-child(1) { animation-delay: 0.2s; }
+  .flip-card:nth-child(2) { animation-delay: 0.3s; }
+  .flip-card:nth-child(3) { animation-delay: 0.4s; }
+}
+
+/* ---------- FIM DAS ANIMAÇÕES --------- */
+
+
+/* ----------- AJUSTES ESTÉTICOS OPCIONAIS ----------- */
+
+/* Deixa as seções mais suaves */
+section {
+  border-radius: 20px;
+}
+
+/* Transição suave em botões */
+.btn {
+  transition: all 0.3s ease-in-out;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* ---------- FIM DO CSS ---------- */
+
+.nav-link {
+    position: relative;
+    color: #fff;
+}
+.nav-link:hover {
+    color: #d4edda;
+}
+.nav-link::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 0;
+    background: #fff;
+    transition: width 0.3s;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+
